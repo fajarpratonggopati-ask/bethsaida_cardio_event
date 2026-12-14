@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bethsaida//Cardiology Conference//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:20270128-bethsaida-cardiology@conference.local
+DTSTAMP:20261214T120000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Bethsaida Hospital Cardiology Conference
+LOCATION:Bethsaida Hospital Gading Serpong\, Jl. Boulevard Raya Gading
+  Serpong\, Tangerang\, Banten
+DESCRIPTION:Harmonizing Science and the Heart
+END:VEVENT
+END:VCALENDAR
