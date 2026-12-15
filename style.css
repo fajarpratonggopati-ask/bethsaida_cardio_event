@@ -61,7 +61,9 @@ nav a[aria-current]:after{content:"";position:absolute;height:2px;bottom:2px;lef
 .hero .eyebrow,.venue .eyebrow{color:var(--cyan)}
 .hero .eyebrow{font-size:clamp(15px,1.2vw,19px);letter-spacing:.19em}
 .hero .eyebrow svg{width:58px;height:27px}
-h1{font-size:clamp(80px,7.5vw,113px);letter-spacing:-.036em;line-height:.94;font-weight:700;margin:24px 0 21px -.046em}
+h1{font-size:clamp(76px,7.1vw,108px);letter-spacing:-.036em;line-height:1;font-weight:700;margin:0 0 21px -.046em}
+h1 .eyebrow{margin:0 0 24px .26em}
+h1 .year{color:var(--cyan)}
 .theme{font-size:clamp(23px,2.08vw,32px);line-height:1.25;letter-spacing:-.025em}
 .meta{margin-top:34px;gap:21px;font-size:clamp(16px,1.26vw,19px);line-height:1.25;font-weight:600}
 .meta>*{gap:10px}
@@ -107,11 +109,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"";background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat;width:36px;height:36px;flex:none;color:var(--blue);margin-left:auto;border:1px solid #bcd4ef;border-radius:50%;transition:transform .2s}
 details[open] summary:after{transform:rotate(45deg);background-color:var(--blue);border-color:var(--blue);color:white}
 details[open] summary,summary:hover{color:var(--blue)}
-.schedule{margin-bottom:38px;--time:clamp(146px,17vw,245px)}
-.schedule summary>span:first-child{width:var(--time);flex:none;font-size:18px;font-weight:700;color:var(--blue)}
-.schedule small{font-size:14px;display:block;letter-spacing:.02em;font-weight:600;color:var(--dim);margin-bottom:4px}
 .section details p:not(.eyebrow){margin:0 50px 30px 0;max-width:75ch}
-.section .schedule details p:not(.eyebrow){margin-left:calc(var(--time) + 18px)}
 .venue{background:linear-gradient(95deg,#002665 4%,#003780fc 34%,#00489866),url(assets/dots.png) 50% 53% /cover;color:white}
 .venue .wrap{justify-content:space-between}
 .venue h2{max-width:15ch}
@@ -138,7 +136,7 @@ dialog>.dismiss{position:absolute;top:18px;right:18px;background:#edf5ff;color:v
 dialog>.dismiss:hover{background:#dcecff}
 #poster{width:min(1080px,95%,155dvh);padding:0}
 #poster img{display:block;width:100%}
-dialog .eyebrow{font-size:12px;letter-spacing:.12em;gap:8px}
+dialog .eyebrow{max-width:calc(100% - 36px);font-size:12px;letter-spacing:.12em;gap:8px}
 dialog .eyebrow svg{width:38px}
 dialog h2{font-size:38px;margin:12px 0 6px}
 .sub,#success p{color:var(--dim)}
@@ -191,7 +189,7 @@ form button:disabled{opacity:.65;cursor:wait}
   .art{left:75%;width:91vw}
   .trace{height:15%}
   .ticker h2{max-width:190px;text-wrap:balance}
-  h1{font-size:8.2vw}
+  h1{font-size:7.7vw}
   .hero .eyebrow{font-size:14px}
   .theme{font-size:2.42vw}
   .meta{align-items:start;flex-direction:column;gap:10px;margin-top:24px}
@@ -225,7 +223,8 @@ form button:disabled{opacity:.65;cursor:wait}
   .lead{padding:36px 0 calc(var(--art) + 42px);text-align:center}
   .hero .eyebrow{justify-content:center;gap:9px;font-size:12px}
   .hero .eyebrow svg{width:42px;height:22px}
-  h1{font-size:clamp(48px,14.4vw,78px);margin:14px 0;line-height:.96}
+  h1{font-size:clamp(42px,13.4vw,78px);margin:0 0 14px;line-height:1}
+  h1 .eyebrow{margin:0 0 14px}
   .theme{font-size:clamp(17px,4.8vw,24px)}
   .meta{align-items:center;margin-top:20px;gap:6px;font-size:15px}
   .meta svg{width:18px;height:19px}
@@ -249,11 +248,7 @@ form button:disabled{opacity:.65;cursor:wait}
   .eyebrow svg{width:42px}
   .filters{gap:6px;flex-wrap:wrap;margin:25px 0 20px}
   .filters button{font-size:14px;padding:9px 13px}
-  .schedule summary{display:grid;grid-template-columns:1fr auto;gap:7px 12px}
-  .schedule summary:after{grid-area:1/2/3}
-  .schedule summary>span:first-child{font-size:15px}
-  .schedule small{font-size:13px}
-  .section details p:not(.eyebrow),.section .schedule details p:not(.eyebrow){margin:0 0 24px;font-size:16px}
+  .section details p:not(.eyebrow){margin:0 0 24px;font-size:16px}
   .date{display:none}
   .venue{background:linear-gradient(90deg,#002665,#0037809e),url(assets/dots.png) center /cover}
   .faq{gap:14px}
@@ -291,4 +286,33 @@ form button:disabled{opacity:.65;cursor:wait}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:after{transition:none!important}
+}
+
+.schedule{margin:0 0 36px;width:100%;border-spacing:0;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fff;text-align:left;line-height:1.4}
+.schedule th{background:var(--navy);color:white;font-weight:600;font-size:15px}
+.schedule th,.schedule td{padding:17px 20px}
+.schedule tr+tr td{border-top:1px solid var(--border)}
+.schedule td:first-child{font-variant-numeric:tabular-nums;color:#074eb7;font-weight:700;width:18%;white-space:nowrap}
+.schedule td:nth-child(2){font-size:15px;color:var(--dim);width:13%;white-space:nowrap}
+.schedule td:nth-child(3){width:32%;font-weight:600}
+.schedule td:last-child{color:var(--dim)}
+.schedule tr.speakers{background:#edf6ff}
+.schedule tr.speakers td:last-child{font-weight:700;color:var(--navy)}
+.schedule tr.pending td:first-child{font-size:14px;white-space:normal;color:#83510c}
+.schedule tbody tr:hover{background:#dff4ff}
+@media(max-width:980px){
+  .schedule th,.schedule td{padding:14px 12px}
+}
+@media(max-width:740px){
+  .schedule,.schedule tbody{display:block}
+  .schedule thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .schedule tbody tr{display:grid;grid-template-columns:clamp(100px,28vw,146px) 1fr;gap:4px 14px;padding:16px 14px;align-items:start}
+  .schedule tr+tr{border-top:1px solid var(--border)}
+  .schedule tbody tr td:nth-child(n){border:0;width:auto;padding:0;font-size:15px;overflow-wrap:anywhere}
+  .schedule tbody tr td:first-child{font-size:14px}
+  .schedule tbody tr td:nth-child(2){grid-column:1;grid-row:2;font-size:14px}
+  .schedule tbody tr td:nth-child(3){grid-column:2;grid-row:1}
+  .schedule tbody tr td:last-child{grid-column:2;grid-row:2}
+  #registration .eyebrow{max-width:calc(100% - 36px)}
+  .filters button{flex:auto}
 }

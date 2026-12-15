@@ -1,15 +1,16 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Bethsaida//Cardiology Conference//EN
+PRODID:-//Bethsaida//Cardiology Summit 2027//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:20270128-bethsaida-cardiology@conference.local
-DTSTAMP:20261214T120000Z
+DTSTAMP:20261215T134600Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
-SUMMARY:Bethsaida Hospital Cardiology Conference
+SUMMARY:Bethsaida Cardiology Summit 2027
 LOCATION:Bethsaida Hospital Gading Serpong\, Jl. Boulevard Raya Gading
   Serpong\, Tangerang\, Banten
-DESCRIPTION:Harmonizing Science and the Heart
+DESCRIPTION:Harmonizing Science and the Heart. Registrasi 09.00 WIB.
 END:VEVENT
 END:VCALENDAR

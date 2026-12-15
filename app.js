@@ -6,35 +6,63 @@ const form = one('#form');
 let lang = 'en';
 let filter = 'all';
 const local = pair => pair[lang === 'id' ? 1 : 0];
+// Clock times in WIB, duration in minutes. A null start means the time is pending.
 const schedule = [
-  ['08:00 – 08:30','general',['Check-in & opening remarks','Registrasi ulang dan pembukaan'],
-    ['Collect your badge and meet the teams who will present the day’s cases.','Ambil tanda peserta dan kenali tim yang akan membawakan kasus sepanjang hari.']],
-  ['08:30 – 09:30','symposium',['Chest pain and an inconclusive first ECG','Nyeri dada dengan hasil EKG awal yang belum meyakinkan'],
-    ['Follow a patient with suspected acute coronary syndrome through the emergency department. Compare serial ECGs and troponin results, then discuss the handover to cardiology.','Ikuti kasus dugaan sindrom koroner akut di IGD. Bandingkan hasil EKG serial dan troponin, lalu diskusikan informasi yang perlu disampaikan ke tim kardiologi.']],
-  ['09:30 – 10:30','symposium',['Coronary imaging and the decision to intervene','Pencitraan koroner dan keputusan intervensi'],
-    ['Review CT and invasive angiograms from two contrasting cases. What additional information would the heart team need before discussing PCI or bypass surgery?','Bandingkan CT angiografi dan angiografi invasif pada dua kasus. Informasi apa yang dibutuhkan tim jantung sebelum membahas pilihan intervensi koroner perkutan atau bedah pintas koroner?']],
-  ['10:45 – 11:45','symposium',['Atrial fibrillation in a patient with heart failure','Fibrilasi atrium pada pasien gagal jantung'],
-    ['Explore the relationship between symptoms, rhythm and cardiac function. Discuss stroke risk and how the patient’s priorities shape the choice between rate and rhythm control.','Telaah hubungan antara gejala, irama, dan fungsi jantung. Bahas risiko stroke dan bagaimana prioritas pasien memengaruhi pilihan kendali laju atau irama jantung.']],
-  ['11:45 – 12:30','symposium',['Returning to daily activity after discharge','Setelah pulang dari rumah sakit'],
-    ['A cardiac rehabilitation case brings cardiology and rehabilitation medicine together to discuss secondary prevention, exercise goals and follow-up after a coronary event.','Dalam kasus rehabilitasi jantung, tim kardiologi dan kedokteran fisik membahas pencegahan sekunder, target aktivitas fisik, dan tindak lanjut setelah kejadian koroner.']],
-  ['12:30 – 13:30','general',['Lunch & networking','Istirahat, ibadah, dan makan siang'],
-    ['Meet colleagues from other specialties before the afternoon workshop.','Bertemu rekan sejawat lintas spesialisasi sebelum workshop sore.']],
-  ['13:30 – 15:30','workshop',['Reading a changing rhythm on the ECG','Membaca perubahan irama jantung pada EKG'],
-    ['Work in small groups to interpret a series of 12-lead ECGs, compare findings with the clinical history and present a concise referral to the receiving team.','Dalam kelompok kecil, interpretasikan serangkaian EKG 12 sadapan, cocokkan temuan dengan riwayat klinis, lalu sampaikan ringkasan rujukan kepada tim penerima.']]
+  ['09:00',60,'general',['Registration & networking','Registrasi & Mingle'],['Sales team & doctors','Sales & Dokter']],
+  ['10:00',5,'general',['Opening','Pembukaan'],'MC'],
+  ['10:05',10,'general',['Welcoming speech','Sambutan'],['Hospital director / medical team','Hosdir / Medis']],
+  ['10:15',5,'general',['HVC video','Video HVC'],'FOH'],
+  ['10:20',5,'general',['Moderator & speaker introductions','Moderator & perkenalan narasumber'],['Medical team (dr. Ryan Ranitya, Sp.PD, KKV)','Medis (dr. Ryan Ranitya, Sp.PD, KKV)']],
+  ['10:25',30,'speakers',1,'dr. Friens, Sp.JP'],
+  ['10:55',30,'speakers',2,'Prof. Dasaad Mulijono, Sp.JP'],
+  ['11:25',30,'speakers',3,'dr. Kiki, Sp.JP'],
+  ['11:55',25,'qa',['Q&A session 1','Q&A sesi 1'],'Moderator'],
+  ['12:20',10,'general',['Door prize 1','Doorprize 1'],'FOH'],
+  ['12:30',60,'general',['Lunch & networking','Lunch & Mingle'],['Sales & medical teams','Sales & Medis']],
+  ['13:30',30,'speakers',4,'dr. Vera, Sp. BTKV'],
+  ['14:00',30,'speakers',5,'dr. Fani, Sp.JP'],
+  ['14:30',30,'speakers',6,'dr. Arie Sutopo, Sp. KO / dr. Yudistira, Sp.JP'],
+  ['15:00',25,'qa',['Q&A session 1','Q&A sesi 1'],'FOH'],
+  ['15:25',10,'general',['Door prize 2 & coffee break','Doorprize 2 & Coffee Break'],['Sales & medical teams','Sales & Medis']],
+  ['15:35',30,'speakers',7,'dr. Maria Ingrid, Sp.GK'],
+  ['16:05',30,'speakers',8,'dr. Rochcis, Sp.PD, KEMD'],
+  ['16:35',30,'speakers',9,'dr. Muthalib, Sp.PD, KGH'],
+  [null,25,'qa',['Q&A','Q&A'],'FOH'],
+  [null,10,'general',['Grand prize','Grandprize'],'MC'],
+  [null,10,'general',['Group photo','Foto bersama'],['Photography team','Dokumentasi']],
+  [null,5,'general',['Closing','Penutupan'],'MC'],
+  [null,60,'general',['Hospital tour','Tur rumah sakit'],['Sales & medical teams','Sales & Medis']]
 ];
+
+function timeRange(start,minutes) {
+  if (start === null) return local(['To be confirmed','Menunggu konfirmasi']);
+  const [hour,minute] = start.split(':').map(Number);
+  const end = hour * 60 + minute + minutes;
+  const two = n => String(n).padStart(2,'0');
+  return start+' – '+two(Math.floor(end/60))+':'+two(end%60);
+}
+
 function renderSchedule() {
-  const list = one('.schedule');
-  const opened = new Set(all('.schedule details[open]').map(item => item.id));
-  list.replaceChildren();
-  for (const [time,type,title,detail] of schedule) {
+  const list = one('.schedule tbody');
+  const rows = [];
+  for (const [start,minutes,type,entry,team] of schedule) {
     if (filter !== 'all' && type !== filter) continue;
-    const row = document.createElement('details');
-    row.id = 'session-' + time.slice(0,5).replace(':','');
-    row.open = opened.has(row.id);
-    const category = {general:'',symposium:local(['Symposium','Simposium']),workshop:'Workshop'}[type];
-    row.innerHTML = '<summary><span>'+time+'</span><span>'+(category ? '<small>'+category+'</small>' : '')+local(title)+'</span></summary><p>'+local(detail)+'</p>';
-    list.append(row);
+    const row = document.createElement('tr');
+    row.className = type;
+    if(start === null) row.classList.add('pending');
+    const activity = type === 'speakers' ? local(['Speaker ','Narasumber '])+entry : local(entry);
+    const host = Array.isArray(team) ? local(team) : team;
+    const duration = minutes + local([' min',' menit']);
+    for (const text of [timeRange(start,minutes), duration, activity, host]) {
+      const cell = document.createElement('td');
+      cell.textContent = text;
+      row.append(cell);
+    }
+    rows.push(row);
   }
+  list.replaceChildren(...rows);
+  one('.schedule').setAttribute('aria-label',local(['Summit schedule in WIB','Susunan acara dalam WIB']));
+  one('.filters').setAttribute('aria-label',local(['Filter program','Filter acara']));
 }
 all('[data-filter]').forEach(button => button.onclick = () => {
   filter = button.dataset.filter;
@@ -76,14 +104,14 @@ function activeSection() {
 window.addEventListener('scroll',activeSection,{passive:true});
 window.addEventListener('resize',()=>{toggleMenu(false);activeSection()});
 
-const start = Date.parse('2027-01-28T08:00:00+07:00');
+const start = Date.parse('2027-01-28T09:00:00+07:00');
 const end = Date.parse('2027-01-29T00:00:00+07:00');
 const timerDigits = all('.digits b');
 function tick(){
   const seconds = Math.max(0,Math.ceil((start-Date.now())/1000));
   if (!seconds) {
     one('.digits').hidden = true;
-    one('#time-label').textContent = Date.now() < end ? local(['Conference day','Hari konferensi']) : local(['Conference ended','Konferensi telah selesai']);
+    one('#time-label').textContent = Date.now() < end ? local(['Summit day','Hari acara']) : local(['Summit ended','Acara telah selesai']);
     return;
   }
   [Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].forEach((v,i)=>{
