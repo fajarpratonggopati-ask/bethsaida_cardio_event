@@ -298,7 +298,6 @@ form button:disabled{opacity:.65;cursor:wait}
 .schedule td:last-child{color:var(--dim)}
 .schedule tr.speakers{background:#edf6ff}
 .schedule tr.speakers td:last-child{font-weight:700;color:var(--navy)}
-.schedule tr.pending td:first-child{font-size:14px;white-space:normal;color:#83510c}
 .schedule tbody tr:hover{background:#dff4ff}
 @media(max-width:980px){
   .schedule th,.schedule td{padding:14px 12px}
@@ -315,4 +314,70 @@ form button:disabled{opacity:.65;cursor:wait}
   .schedule tbody tr td:last-child{grid-column:2;grid-row:2}
   #registration .eyebrow{max-width:calc(100% - 36px)}
   .filters button{flex:auto}
+}
+
+/* Speaker invitation and directory */
+.faculty-callout,.faculty-hero{
+  color:white;
+  background:linear-gradient(105deg,#001e64 2%,#003b96 47%,#006dd6ad 86%,#00c7fa70),url(assets/dots.png) center 60% /cover
+}
+.faculty-callout .wrap,.faculty-hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:44px;padding-block:clamp(46px,5vw,78px)}
+.faculty-callout .eyebrow,.faculty-hero .eyebrow{color:var(--cyan);font-size:13px;letter-spacing:.13em}
+.faculty-callout h2{font-size:clamp(36px,3.8vw,56px);margin:16px 0 12px;text-wrap:balance}
+.faculty-callout p:not(.eyebrow){font-size:18px;color:#e2f4ff;max-width:62ch}
+.faculty-callout .btn{flex:none}
+.faculty-page{background:#f3f8fe}
+.faculty-hero h1{font-size:clamp(52px,5.5vw,84px);margin-top:22px;text-wrap:balance}
+.faculty-hero .year{display:block}
+.faculty-hero .meta{flex-direction:column;align-items:start;gap:12px;font-size:17px;margin-top:26px}
+.faculty-hero .meta a{padding:0;border:0}
+#hosts{display:grid;gap:16px;width:min(46%,500px);flex:none}
+.host{display:flex;align-items:center;overflow:hidden;background:white;color:var(--navy);border-radius:22px;box-shadow:0 16px 44px #03255928}
+.host .portrait{width:39%;align-self:end;aspect-ratio:1.12}
+.moderator-bio{padding:16px 18px 16px 0}
+.role,.subject span{font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+.host h2,.speaker h3{font-size:clamp(22px,1.85vw,28px);letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
+.host h2{margin-top:6px;font-size:clamp(20px,1.7vw,25px)}
+.credentials{color:var(--dim);font-size:16px;font-weight:600;margin-top:4px}
+.intro-time{font-size:14px;color:var(--blue);font-weight:600;white-space:nowrap}
+.credentials+.intro-time{margin-top:8px}
+.lineup{padding-block:clamp(44px,5vw,80px)}
+.lineup h2{font-size:clamp(36px,3.6vw,54px)}
+#title-note{margin:14px 0 32px;font-size:17px;color:var(--dim)}
+#speakers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px);margin-bottom:40px}
+.speaker{display:flex;flex-direction:column;background:white;overflow:hidden;border:1px solid var(--border);box-shadow:0 6px 24px #003e8107;border-radius:22px}
+.portrait{width:100%;height:auto;aspect-ratio:1.44;background:white;stroke:none;overflow:hidden}
+.slot{background:#003d9d;color:white;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;gap:8px;padding:12px clamp(16px,1.8vw,26px);font-variant-numeric:tabular-nums}
+.slot span:first-child{color:var(--cyan);text-transform:uppercase;font-size:12px;letter-spacing:.1em}
+.speaker-details{flex:auto;display:flex;flex-direction:column;padding:clamp(18px,1.8vw,26px)}
+.subject{margin-top:auto;padding-top:22px}
+.subject span{display:block;border-top:1px solid var(--border);padding-top:16px;font-size:11px}
+.subject p{font-size:18px;color:var(--navy);font-weight:600;line-height:1.3;margin-top:4px}
+@media(min-width:981px) and (max-width:1260px){
+  nav{margin-left:0;gap:17px;font-size:15px}
+  .actions{gap:15px}
+}
+@media(max-width:980px){
+  #speakers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faculty-hero .wrap{gap:22px}
+  #hosts{width:47%}
+  .host .portrait{width:38%;aspect-ratio:.86}
+  .moderator-bio{padding:16px 12px 16px 0}
+}
+@media(max-width:740px){
+  .faculty-callout .wrap,.faculty-hero .wrap{flex-direction:column;align-items:start;gap:26px}
+  .faculty-callout .eyebrow,.faculty-hero .eyebrow{font-size:10px;gap:8px}
+  .faculty-callout .eyebrow svg,.faculty-hero .eyebrow svg{width:34px}
+  .faculty-hero h1{font-size:clamp(42px,10.5vw,60px)}
+  .faculty-hero .meta,.faculty-callout p:not(.eyebrow),#title-note{font-size:16px}
+  #hosts{width:100%;max-width:500px}
+  .host .portrait{width:40%;aspect-ratio:.96}
+  .intro-time{font-size:13px}
+  .slot{font-size:14px}
+}
+@media(max-width:640px){
+  #speakers{grid-template-columns:1fr;gap:24px}
+  .lineup{max-width:460px}
+  .host h2{font-size:20px}
+  .host .credentials{font-size:14px}
 }

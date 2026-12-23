@@ -13,6 +13,7 @@
   <link rel="preload" href="assets/heart.png" as="image">
   <link rel="stylesheet" href="style.css">
   <script src="specialties.js" defer></script>
+  <script src="program.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -36,6 +37,7 @@
     <nav id="links" aria-label="Main">
       <a href="#home" aria-current="location" data-id="Beranda">Home</a>
       <a href="#about" data-id="Tentang">About</a>
+      <a href="#faculty" data-id="Narasumber">Speakers</a>
       <a href="#program" data-id="Program">Program</a>
       <a href="#venue" data-id="Lokasi">Venue</a>
       <a href="#faq">FAQ</a>
@@ -90,7 +92,7 @@
       <p class="eyebrow"><svg><use href="#pulse"/></svg><span data-id="Tentang acara">About the summit</span></p>
       <h2 data-id="Satu hari, sembilan sesi ilmiah.">One day, nine scientific sessions.</h2>
       <p data-id="Bethsaida Cardiology Summit 2027 mempertemukan dokter dari berbagai bidang untuk membahas kesehatan jantung. Tiga kelompok sesi masing-masing diikuti diskusi tanya jawab.">Bethsaida Cardiology Summit 2027 brings physicians from several specialties together to discuss cardiovascular care. Each group of three talks is followed by a Q&amp;A.</p>
-      <p data-id="Registrasi dibuka pukul 09.00 WIB. Temui rekan sejawat saat makan siang dan jeda kopi, lalu ikuti tur Bethsaida Hospital Gading Serpong setelah acara ditutup.">Check in from 09:00 WIB. Meet colleagues over lunch and coffee, then join a tour of Bethsaida Hospital Gading Serpong after the closing remarks.</p>
+      <p data-id="Registrasi dibuka pukul 08.00 WIB di Auditorium BHI, lantai 9. Temui rekan sejawat saat makan siang dan jeda kopi, lalu ikuti tur Bethsaida Hospital Gading Serpong setelah acara ditutup.">Check in from 08:00 WIB at the BHI Auditorium on the 9th floor. Meet colleagues over lunch and coffee, then join a tour of Bethsaida Hospital Gading Serpong after the closing remarks.</p>
       <button class="textlink" id="poster-open"><span data-id="Lihat poster acara">View summit poster</span><svg><use href="#diagonal"/></svg></button>
     </div>
     <div class="focus">
@@ -98,19 +100,29 @@
       <ul>
         <li><svg viewBox="0 0 32 32"><path d="M4 17C-3 4 11 0 16 9 23-1 34 6 28 17l-12 11-7-6M2 17h8l3-5 4 9 3-6 2 2h8"/></svg><span data-id="Jantung dan pembuluh darah">Cardiology and vascular medicine</span></li>
         <li><svg viewBox="0 0 32 32"><path d="M4 12V5h7m10 0h7v7M4 20v7h7m10 0h7v-7M12 16h8m-4-4v8"/><circle cx="16" cy="16" r="9"/></svg><span data-id="Bedah toraks, kardiak, dan vaskular">Thoracic, cardiac and vascular surgery</span></li>
-        <li><svg viewBox="0 0 32 32"><path d="M5 5h22a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 16h7l4-7 4 12 3-7 2 2h6m-13 9v4m-6 0h12"/></svg><span data-id="Penyakit dalam, endokrinologi, dan ginjal">Internal medicine, endocrinology and nephrology</span></li>
+        <li><svg viewBox="0 0 32 32"><path d="M5 5h22a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 16h7l4-7 4 12 3-7 2 2h6m-13 9v4m-6 0h12"/></svg><span data-id="Penyakit dalam, ginjal, dan neurologi intervensi">Internal medicine, nephrology and interventional neurology</span></li>
         <li><svg viewBox="0 0 32 32"><circle cx="19" cy="5" r="3"/><path d="m4 15 6-5 7 1 5 6 6-2m-11-4-5 9 8 3-1 6m-7-9-4 7-6-1"/></svg><span data-id="Gizi klinik dan kedokteran olahraga">Clinical nutrition and sports medicine</span></li>
       </ul>
+    </div>
+  </section>
+  <section class="faculty-callout" id="faculty" aria-labelledby="faculty-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#pulse"/></svg>Bethsaida Cardiology Summit 2027</p>
+        <h2 id="faculty-title" data-id="Siapa saja narasumbernya?">Who’s speaking at the summit?</h2>
+        <p data-id="Kenali para dokter yang akan berbagi pengalaman klinis dalam sembilan sesi ilmiah.">Meet the physicians sharing their clinical experience across nine scientific sessions.</p>
+      </div>
+      <a class="btn white" href="speakers.html"><span data-id="Lihat Narasumber">Meet the Speakers</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
   <section class="section program" id="program">
     <div class="wrap">
       <p class="eyebrow"><svg><use href="#pulse"/></svg><span data-id="Kamis, 28 Januari 2027">Thursday, 28 January 2027</span></p>
       <h2 data-id="Susunan acara">Summit program</h2>
-      <p data-id="Seluruh waktu dalam WIB (UTC+7). Waktu lima agenda terakhir masih menunggu konfirmasi.">All times are in WIB (UTC+7). Times for the final five activities are awaiting confirmation.</p>
+      <p data-id="08.00–19.45 WIB · Auditorium BHI, lantai 9. Tur rumah sakit dimulai pukul 19.15 WIB.">08:00–19:45 WIB · BHI Auditorium, 9th floor. The hospital tour starts at 19:15 WIB.</p>
       <div class="filters" role="group" aria-label="Filter program">
         <button type="button" aria-pressed="true" data-filter="all" data-id="Semua acara">All activities</button>
-        <button type="button" aria-pressed="false" data-filter="speakers" data-id="Narasumber">Speakers</button>
+        <button type="button" aria-pressed="false" data-filter="speakers" data-id="Sesi ilmiah">Talks</button>
         <button type="button" aria-pressed="false" data-filter="qa">Q&amp;A</button>
       </div>
       <table class="schedule">
@@ -118,7 +130,7 @@
           <th scope="col" data-id="Waktu (WIB)">Time (WIB)</th>
           <th scope="col" data-id="Durasi">Duration</th>
           <th scope="col" data-id="Acara">Activity</th>
-          <th scope="col" data-id="Narasumber / Tim">Speaker / Team</th>
+          <th scope="col" data-id="Bidang / Tim">Specialty / Team</th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -130,7 +142,7 @@
       <div>
         <p class="eyebrow"><svg><use href="#pulse"/></svg><span data-id="Lokasi acara">Summit venue</span></p>
         <h2>Bethsaida Hospital Gading Serpong</h2>
-        <p>Jl. Boulevard Raya Gading Serpong, Tangerang, Banten</p>
+        <p><strong data-id="Auditorium BHI, lantai 9">BHI Auditorium, 9th floor</strong><br>Jl. Boulevard Raya Gading Serpong, Tangerang, Banten</p>
         <a class="btn white" href="https://www.google.com/maps/search/?api=1&amp;query=Bethsaida+Hospital+Gading+Serpong+Tangerang+Banten" target="_blank" rel="noopener"><span data-id="Buka Google Maps">Open in Google Maps</span><svg><use href="#diagonal"/></svg></a>
       </div>
       <div class="date" aria-hidden="true"><b>28</b><span>JAN<br>2027</span></div>
@@ -144,7 +156,7 @@
     <div>
       <details><summary data-id="Siapa saja yang bisa mendaftar?">Who can register?</summary><p id="eligible"></p></details>
       <details><summary data-id="Apakah bisa hadir secara daring?">Can I attend online?</summary><p data-id="Acara berlangsung di Bethsaida Hospital Gading Serpong, Tangerang. Belum ada sesi daring yang dikonfirmasi.">The summit is held in person at Bethsaida Hospital Gading Serpong, Tangerang. An online option has not been confirmed.</p></details>
-      <details><summary data-id="Kapan saya perlu hadir?">When should I arrive?</summary><p data-id="Registrasi dan temu sejawat berlangsung pukul 09.00–10.00 WIB. Pembukaan dimulai pukul 10.00 WIB.">Check in and meet colleagues between 09:00 and 10:00 WIB. Opening remarks begin at 10:00 WIB.</p></details>
+      <details><summary data-id="Kapan saya perlu hadir?">When should I arrive?</summary><p data-id="Registrasi dan rehat kopi berlangsung pukul 08.00–09.00 WIB di Auditorium BHI, lantai 9. Acara dibuka pukul 09.00 WIB.">Check in for coffee at the BHI Auditorium on the 9th floor between 08:00 and 09:00 WIB. Opening remarks begin at 09:00 WIB.</p></details>
       <details><summary data-id="Berapa biaya pendaftaran dan jumlah SKP?">What are the fees and SKP credits?</summary><p data-id="Biaya dan akreditasi SKP belum diumumkan. Formulir ini tidak meminta pembayaran.">Fees and Indonesian SKP accreditation have yet to be announced. No payment is collected through this form.</p></details>
     </div>
   </section>
