@@ -382,19 +382,29 @@ form button:disabled{opacity:.65;cursor:wait}
   .host .credentials{font-size:14px}
 }
 
+/* Same dimensions across the four homepage section actions. */
+:is(.director-copy,.faculty-callout,.schedule-invite,.venue) .btn{
+  width:min(100%,280px);min-height:58px;padding:0 16px;gap:12px;font-size:17px;flex:none;
+}
+@media(max-width:740px){
+  .venue .wrap>div:first-child{width:100%}
+  :is(.director-copy,.faculty-callout,.schedule-invite,.venue) .btn{width:min(100%,340px)}
+}
+
 /* Standalone schedule and its home page shortcut. */
 .schedule-invite{
-  position:relative;isolation:isolate;text-align:left;
+  position:relative;isolation:isolate;overflow:hidden;text-align:left;
+  display:grid;align-items:center;min-height:clamp(416px,37vw,570px);
   padding-block:clamp(48px,4.2vw,70px);
   background:linear-gradient(110deg,#f6fbff 40%,#deefff);
 }
 /* Fade the auditorium into the section without dimming the copy or button. */
 .schedule-invite::before{
   content:"";position:absolute;inset:0 0 0 auto;z-index:-1;pointer-events:none;
-  width:min(59%,1020px);opacity:.7;
+  width:min(76.7%,1326px);opacity:.7;
   background:url(assets/conference-panel.webp) 62% 17% /cover no-repeat;
-  --panel-side:linear-gradient(90deg,transparent 18%,#000 48%);
-  --panel-vertical:linear-gradient(transparent 4%,#0001 14%,#000 29%,#000 74%,transparent);
+  --panel-side:linear-gradient(90deg,transparent 25%,#0001 34%,#000 51%);
+  --panel-vertical:linear-gradient(transparent 4%,#0001 16%,#000 23%,#000 74%,transparent);
   -webkit-mask-image:var(--panel-side),var(--panel-vertical);
   -webkit-mask-composite:source-in;
   mask-image:var(--panel-side),var(--panel-vertical);
@@ -403,10 +413,9 @@ form button:disabled{opacity:.65;cursor:wait}
 .schedule-invite .wrap{display:flex;flex-direction:column;align-items:start;gap:28px}
 #schedule-title{letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
 .schedule-page #schedule-title span:last-child{color:var(--blue)}
-.schedule-invite h2{margin:18px 0;font-size:clamp(50px,5.9vw,90px);font-weight:700}
-.schedule-copy{max-width:min(45vw,650px);font-size:clamp(18px,1.35vw,21px);color:var(--dim);text-wrap:pretty}
+.schedule-invite h2{margin:18px 0;font-size:clamp(44px,5.5vw,84px);font-weight:700}
+.schedule-copy{max-width:min(38vw,544px);font-size:clamp(18px,1.35vw,21px);color:var(--dim);text-wrap:balance}
 .schedule-invite .btn{
-  flex:none;min-height:76px;padding:0 38px;font-size:22px;
   box-shadow:0 10px 24px #0455cb30;
 }
 .schedule-invite .btn:hover{background:#00358c;box-shadow:0 12px 30px #0455cb40}
@@ -414,23 +423,22 @@ form button:disabled{opacity:.65;cursor:wait}
 .schedule-page .program{padding-block:clamp(48px,5vw,84px)}
 .schedule-page h1{font-size:clamp(44px,5vw,76px);margin:18px 0}
 @media(min-width:1730px){
-  .schedule-invite::before{right:calc(50% - 865px);--panel-side:linear-gradient(90deg,transparent 18%,#000 46%,#000 81%,transparent)}
+  .schedule-invite::before{right:calc(50% - 865px);--panel-side:linear-gradient(90deg,transparent 25%,#0001 34%,#000 51%,#000 81%,transparent)}
 }
 @media(max-width:980px){
   .schedule-invite .wrap{gap:26px}
-  .schedule-invite::before{background-position:70% 17%;--panel-side:linear-gradient(90deg,transparent 24%,#000 48%)}
+  .schedule-invite::before{background-position:57% 17%;--panel-side:linear-gradient(90deg,transparent 28%,#0001 35%,#000 51%)}
 }
 @media(max-width:740px){
-  .schedule-invite{padding-block:42px calc(51vw + 12px);background:linear-gradient(#f6fbff 50%,#deefff)}
+  .schedule-invite{--panel-height:66.3vw;min-height:0;padding-block:42px calc(var(--panel-height) + 10px);background:linear-gradient(#f6fbff 50%,#deefff)}
   .schedule-invite::before{
-    inset:auto 0 0;width:100%;height:51vw;
+    inset:auto -4% 0 auto;width:130%;height:var(--panel-height);
     background-position:50% 16%;
     --panel-side:linear-gradient(black,black);
-    --panel-vertical:linear-gradient(transparent 4%,#0001 15%,#000 31%,#000 75%,transparent);
+    --panel-vertical:linear-gradient(transparent 4%,#0001 16%,#000 25%,#000 75%,transparent);
   }
   .schedule-invite h2{font-size:clamp(50px,13.8vw,66px);margin:16px 0}
   .schedule-copy{max-width:36ch;margin:0;font-size:17px}
-  .schedule-invite .btn{min-height:66px;width:min(100%,350px);font-size:clamp(17px,5vw,20px);gap:14px;padding:0 12px}
   .schedule-invite .eyebrow{letter-spacing:.1em}
 }
 
@@ -439,7 +447,7 @@ form button:disabled{opacity:.65;cursor:wait}
 .director-layout{display:grid;grid-template-columns:39% 1fr;column-gap:7%;text-align:left}
 .director-art{grid-area:1 / 1 / 3 / 2;position:relative;isolation:isolate;align-self:stretch;min-height:480px;overflow:hidden}
 .director-art::before,.director-art::after{position:absolute;content:"";z-index:-1}
-.director-art::before{width:100%;aspect-ratio:1;top:56%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(145deg,#b0ddff,#ddf7ff);box-shadow:0 0 0 16px #ffffff5c}
+.director-art::before{box-sizing:border-box;width:100%;aspect-ratio:1;top:54%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(145deg,#b0ddff,#ddf7ff);border:clamp(10px,1vw,16px) solid #ffffff80;background-clip:padding-box}
 .director-art::after{inset:0;background:radial-gradient(circle,#4ea6f787 1.35px,transparent 1.6px) center/18px 18px;mask-image:radial-gradient(ellipse at center,#000 25%,transparent 74%)}
 .director-art img{display:block;position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:100%;object-fit:cover;object-position:50% top}
 .director-heading{padding-top:clamp(56px,5.5vw,90px);align-self:end}
@@ -469,9 +477,14 @@ html[lang=en] .message-body article[lang=id],html[lang=id] .message-body article
 @media(max-width:740px){
   .director-layout{display:flex;flex-direction:column}
   .director-heading{align-self:stretch;padding-top:46px}
-  .director-art{width:min(80%,310px);aspect-ratio:1.05;align-self:center;margin-top:18px;border-radius:0 0 50% 50%}
-  .director-art img{top:0;transform:translateX(-50%);width:80%}
-  .director-art::before{top:69%}
+  /* Keep the rim inside the square and crop only the portrait to the inner circle. */
+  .director-art{--rim:9px;width:min(86%,310px);aspect-ratio:1;align-self:center;margin-top:22px}
+  .director-art::before{inset:0;transform:none;border-width:var(--rim)}
+  .director-art::after{inset:var(--rim);border-radius:50%}
+  .director-art img{
+    inset:0;transform:none;width:100%;height:100%;padding-inline:5%;
+    clip-path:circle(calc(50% - var(--rim)));object-position:50% top;
+  }
   .director-copy{padding:26px 0 44px}
   .director-heading .eyebrow{font-size:11px;letter-spacing:.1em}
   .director-heading h2{font-size:clamp(34px,9.5vw,48px);margin:14px 0 0}
