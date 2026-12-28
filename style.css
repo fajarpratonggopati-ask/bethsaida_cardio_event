@@ -385,19 +385,26 @@ form button:disabled{opacity:.65;cursor:wait}
 /* Standalone schedule and its home page shortcut. */
 .schedule-invite{
   position:relative;isolation:isolate;text-align:left;
-  padding-block:clamp(56px,5.5vw,86px);
-  background:linear-gradient(105deg,#f6fbff 45%,#def2ff);
+  padding-block:clamp(48px,4.2vw,70px);
+  background:linear-gradient(110deg,#f6fbff 40%,#deefff);
 }
+/* Fade the auditorium into the section without dimming the copy or button. */
 .schedule-invite::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(circle,#228ce070 1.35px,transparent 1.6px) center/20px 20px;
-  mask-image:linear-gradient(90deg,transparent 55%,black);
+  content:"";position:absolute;inset:0 0 0 auto;z-index:-1;pointer-events:none;
+  width:min(59%,1020px);opacity:.7;
+  background:url(assets/conference-panel.webp) 62% 17% /cover no-repeat;
+  --panel-side:linear-gradient(90deg,transparent 18%,#000 48%);
+  --panel-vertical:linear-gradient(transparent 4%,#0001 14%,#000 29%,#000 74%,transparent);
+  -webkit-mask-image:var(--panel-side),var(--panel-vertical);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--panel-side),var(--panel-vertical);
+  mask-composite:intersect;
 }
-.schedule-invite .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.schedule-invite .wrap{display:flex;flex-direction:column;align-items:start;gap:28px}
 #schedule-title{letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
 .schedule-page #schedule-title span:last-child{color:var(--blue)}
-.schedule-invite h2{margin:18px 0;font-size:clamp(56px,5.9vw,90px);font-weight:700}
-.schedule-copy{font-size:clamp(18px,1.35vw,21px);color:var(--dim);text-wrap:pretty}
+.schedule-invite h2{margin:18px 0;font-size:clamp(50px,5.9vw,90px);font-weight:700}
+.schedule-copy{max-width:min(45vw,650px);font-size:clamp(18px,1.35vw,21px);color:var(--dim);text-wrap:pretty}
 .schedule-invite .btn{
   flex:none;min-height:76px;padding:0 38px;font-size:22px;
   box-shadow:0 10px 24px #0455cb30;
@@ -406,12 +413,21 @@ form button:disabled{opacity:.65;cursor:wait}
 .schedule-page{background:#f3f8fe}
 .schedule-page .program{padding-block:clamp(48px,5vw,84px)}
 .schedule-page h1{font-size:clamp(44px,5vw,76px);margin:18px 0}
+@media(min-width:1730px){
+  .schedule-invite::before{right:calc(50% - 865px);--panel-side:linear-gradient(90deg,transparent 18%,#000 46%,#000 81%,transparent)}
+}
 @media(max-width:980px){
-  .schedule-invite .wrap{flex-direction:column;align-items:start;gap:26px}
+  .schedule-invite .wrap{gap:26px}
+  .schedule-invite::before{background-position:70% 17%;--panel-side:linear-gradient(90deg,transparent 24%,#000 48%)}
 }
 @media(max-width:740px){
-  .schedule-invite{padding-block:48px}
-  .schedule-invite::before{opacity:.42;background-size:16px 16px}
+  .schedule-invite{padding-block:42px calc(51vw + 12px);background:linear-gradient(#f6fbff 50%,#deefff)}
+  .schedule-invite::before{
+    inset:auto 0 0;width:100%;height:51vw;
+    background-position:50% 16%;
+    --panel-side:linear-gradient(black,black);
+    --panel-vertical:linear-gradient(transparent 4%,#0001 15%,#000 31%,#000 75%,transparent);
+  }
   .schedule-invite h2{font-size:clamp(50px,13.8vw,66px);margin:16px 0}
   .schedule-copy{max-width:36ch;margin:0;font-size:17px}
   .schedule-invite .btn{min-height:66px;width:min(100%,350px);font-size:clamp(17px,5vw,20px);gap:14px;padding:0 12px}
