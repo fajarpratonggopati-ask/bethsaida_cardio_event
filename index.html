@@ -38,7 +38,7 @@
       <a href="#home" aria-current="location" data-id="Beranda">Home</a>
       <a href="#about" data-id="Tentang">About</a>
       <a href="#faculty" data-id="Narasumber">Speakers</a>
-      <a href="#program" data-id="Program">Program</a>
+      <a href="#program" data-id="Jadwal">Schedule</a>
       <a href="#venue" data-id="Lokasi">Venue</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -71,7 +71,7 @@
       </div>
       <div class="cta">
         <button class="btn white" data-registration><span data-id="Daftar Sekarang">Register Now</span><svg><use href="#diagonal"/></svg></button>
-        <a class="btn outline" href="#program"><span data-id="Lihat Program">View Program</span><svg><use href="#down"/></svg></a>
+        <a class="btn outline" href="schedule.html"><span data-id="Lihat Jadwal">View Schedule</span><svg><use href="#arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -105,6 +105,53 @@
       </ul>
     </div>
   </section>
+  <section class="director" aria-labelledby="welcome-title">
+    <div class="wrap director-layout" id="welcome">
+      <div class="director-heading">
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-id="Dari Direktur Rumah Sakit">From the Hospital Director</span></p>
+        <h2 id="welcome-title" data-id="Kata Sambutan">Welcome Message</h2>
+      </div>
+      <div class="director-art">
+        <img src="assets/margareth.webp" width="1200" height="2145" loading="lazy" alt="dr. Margareth Aryani Santoso, MARS">
+      </div>
+      <div class="director-copy">
+        <blockquote data-id="“Kami percaya bahwa masa depan pelayanan kardiovaskular tidak hanya ditentukan oleh kecanggihan teknologi, tetapi juga oleh kualitas sumber daya manusia, kesinambungan pelayanan, serta kuatnya kolaborasi antarbidang keilmuan.”">“We believe the future of cardiovascular care depends as much on the skills of our people, continuity of care, and close collaboration across specialties as it does on advances in technology.”</blockquote>
+        <p class="director-name">dr. Margareth Aryani Santoso, MARS</p>
+        <p class="director-role">Hospital Director<span aria-hidden="true"> · </span><span>Bethsaida Hospital Gading Serpong</span></p>
+        <button class="btn primary" id="welcome-open" type="button" aria-haspopup="dialog" aria-controls="welcome-message"><span data-id="Baca Sambutan Lengkap">Read Full Message</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <dialog id="welcome-message" aria-labelledby="message-title">
+      <button class="dismiss" type="button" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <p class="eyebrow message-head"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-id="Direktur Rumah Sakit">Hospital Director</span></p>
+      <div class="message-body" tabindex="0" role="region" aria-labelledby="message-title">
+        <h2 id="message-title" data-id="Kata Sambutan">Welcome Message</h2>
+        <article lang="id">
+          <p>Perkembangan ilmu kedokteran dan teknologi medis telah membawa transformasi signifikan dalam pelayanan kesehatan, khususnya dalam bidang kardiovaskular. Penyakit jantung dan pembuluh darah yang masih menjadi salah satu penyebab utama morbiditas dan mortalitas menuntut pendekatan pelayanan yang semakin presisi, komprehensif, terintegrasi, serta berorientasi pada keselamatan dan kualitas hidup pasien.</p>
+          <p>Kemajuan dalam deteksi dini, teknologi diagnostik, tindakan intervensi, hingga teknik bedah kardiovaskular membuka peluang yang semakin luas dalam meningkatkan efektivitas tata laksana pasien. Perkembangan ini juga menuntut para tenaga medis untuk senantiasa meningkatkan pengetahuan dan kompetensi klinis, serta memperkuat kolaborasi multidisiplin dalam menangani berbagai kompleksitas penyakit kardiovaskular.</p>
+          <p>Sebagai wujud komitmen terhadap pengembangan ilmu kedokteran dan peningkatan kualitas pelayanan kesehatan, Bethsaida Hospital Gading Serpong menyelenggarakan Heart &amp; Vascular Summit 2027 dengan mengusung tema:</p>
+          <p class="message-theme" lang="en">“Comprehensive Cardiovascular Care: Early Detection, Precision Diagnosis &amp; Advanced Intervention.”</p>
+          <p>Tema ini menegaskan pentingnya pendekatan pelayanan kardiovaskular yang menyeluruh dan berkesinambungan, mulai dari pencegahan dan deteksi dini, penegakan diagnosis yang akurat, pemilihan strategi terapi yang tepat, hingga intervensi lanjutan dan rehabilitasi. Integrasi antara kompetensi klinis, teknologi medis terkini, dan kolaborasi multidisiplin diharapkan mampu meningkatkan kualitas pengambilan keputusan klinis yang terbaik bagi pasien.</p>
+          <p>Heart &amp; Vascular Summit 2027 dirancang sebagai forum ilmiah yang mempertemukan para pakar, dokter spesialis, dokter umum, serta berbagai praktisi kesehatan untuk berbagi pengetahuan, pengalaman klinis, dan perkembangan terkini dalam bidang kardiovaskular. Melalui pertukaran keilmuan berbasis bukti dan diskusi klinis yang aplikatif, kegiatan ini diharapkan dapat menjembatani perkembangan ilmu kedokteran dengan implementasinya dalam praktik pelayanan sehari-hari.</p>
+          <p>Kami percaya bahwa masa depan pelayanan kardiovaskular tidak hanya ditentukan oleh kecanggihan teknologi, tetapi juga oleh kualitas sumber daya manusia, kesinambungan pelayanan, serta kuatnya kolaborasi antarbidang keilmuan.</p>
+          <p>Atas nama Bethsaida Hospital Gading Serpong, kami menyambut dengan hangat seluruh narasumber dan peserta Heart &amp; Vascular Summit 2027. Semoga kegiatan ini menjadi wadah kolaborasi ilmiah yang inspiratif dan berkelanjutan, sekaligus memberikan kontribusi nyata terhadap peningkatan standar pelayanan kardiovaskular di Indonesia.</p>
+          <p>Selamat mengikuti Heart &amp; Vascular Summit 2027.</p>
+        </article>
+        <article lang="en">
+          <p>Advances in medical science and technology have transformed healthcare, particularly cardiovascular care. Heart and vascular diseases remain among the leading causes of illness and death. Meeting this challenge calls for precise, comprehensive, coordinated care that puts patient safety and quality of life first.</p>
+          <p>Progress in early detection, diagnostic technology, interventional procedures, and cardiovascular surgery gives us more ways to improve patient care. These advances also call on us as medical professionals to keep developing our knowledge and clinical skills and to work closely across specialties as we manage complex cardiovascular conditions.</p>
+          <p>As part of our commitment to advancing medical science and improving the quality of care, Bethsaida Hospital Gading Serpong is hosting Heart &amp; Vascular Summit 2027 under the theme</p>
+          <p class="message-theme">“Comprehensive Cardiovascular Care: Early Detection, Precision Diagnosis &amp; Advanced Intervention.”</p>
+          <p>This theme highlights the importance of comprehensive, continuous care at every stage, from prevention and early detection through accurate diagnosis, treatment selection, advanced intervention, and rehabilitation. By bringing clinical expertise, the latest medical technology, and multidisciplinary collaboration together, we aim to help clinicians make the best decisions for each patient.</p>
+          <p>Heart &amp; Vascular Summit 2027 brings together experts, specialists, general practitioners, and other healthcare professionals to share knowledge, clinical experience, and the latest developments in cardiovascular medicine. Through evidence-based exchanges and practical clinical discussions, we hope to help participants apply advances in medical science to everyday patient care.</p>
+          <p>We believe the future of cardiovascular care depends as much on the skills of our people, continuity of care, and close collaboration across specialties as it does on advances in technology.</p>
+          <p>On behalf of Bethsaida Hospital Gading Serpong, we warmly welcome all speakers and participants to Heart &amp; Vascular Summit 2027. We hope this gathering inspires lasting scientific collaboration and helps raise the standard of cardiovascular care in Indonesia.</p>
+          <p>We wish you a rewarding experience at Heart &amp; Vascular Summit 2027.</p>
+        </article>
+        <p class="message-signature"><strong>dr. Margareth Aryani Santoso, MARS</strong><br>Hospital Director<br>Bethsaida Hospital Gading Serpong</p>
+      </div>
+    </dialog>
+  </section>
   <section class="faculty-callout" id="faculty" aria-labelledby="faculty-title">
     <div class="wrap">
       <div>
@@ -115,26 +162,18 @@
       <a class="btn white" href="speakers.html"><span data-id="Lihat Narasumber">Meet the Speakers</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
-  <section class="section program" id="program">
+  <section class="schedule-invite" id="program" aria-labelledby="schedule-title">
     <div class="wrap">
-      <p class="eyebrow"><svg><use href="#pulse"/></svg><span data-id="Kamis, 28 Januari 2027">Thursday, 28 January 2027</span></p>
-      <h2 data-id="Susunan acara">Summit program</h2>
-      <p data-id="08.00–19.45 WIB · Auditorium BHI, lantai 9. Tur rumah sakit dimulai pukul 19.15 WIB.">08:00–19:45 WIB · BHI Auditorium, 9th floor. The hospital tour starts at 19:15 WIB.</p>
-      <div class="filters" role="group" aria-label="Filter program">
-        <button type="button" aria-pressed="true" data-filter="all" data-id="Semua acara">All activities</button>
-        <button type="button" aria-pressed="false" data-filter="speakers" data-id="Sesi ilmiah">Talks</button>
-        <button type="button" aria-pressed="false" data-filter="qa">Q&amp;A</button>
+      <div>
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#pulse"/></svg><time datetime="2027-01-28" data-id="Kamis, 28 Januari 2027">Thursday, 28 January 2027</time></p>
+        <h2 id="schedule-title"><span data-id="Jadwal">Summit</span> <span data-id="Summit">Schedule</span></h2>
+        <p class="schedule-copy" data-id="Lihat waktu untuk sembilan sesi ilmiah, tiga sesi tanya jawab, dan tur rumah sakit.">Find times for all nine talks, three Q&amp;A sessions, and the hospital tour.</p>
       </div>
-      <table class="schedule">
-        <thead><tr>
-          <th scope="col" data-id="Waktu (WIB)">Time (WIB)</th>
-          <th scope="col" data-id="Durasi">Duration</th>
-          <th scope="col" data-id="Acara">Activity</th>
-          <th scope="col" data-id="Bidang / Tim">Specialty / Team</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-      <button class="btn primary" data-registration><span data-id="Daftar Sekarang">Register Now</span><svg><use href="#diagonal"/></svg></button>
+      <a class="btn primary" href="schedule.html">
+        <svg aria-hidden="true"><use href="#calendar"/></svg>
+        <span data-id="Lihat Jadwal Lengkap">View Full Schedule</span>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
     </div>
   </section>
   <section class="venue section" id="venue">
