@@ -13,8 +13,8 @@ function activeSection() {
 window.addEventListener('scroll',activeSection,{passive:true});
 window.addEventListener('resize',()=>{toggleMenu(false);activeSection()});
 
-const start = Date.parse('2027-01-28T08:00:00+07:00');
-const end = Date.parse('2027-01-29T00:00:00+07:00');
+const start = Date.parse('2027-01-23T08:00:00+07:00');
+const end = Date.parse('2027-01-24T00:00:00+07:00');
 const timerDigits = all('.digits b');
 function tick(){
   const seconds = Math.max(0,Math.ceil((start-Date.now())/1000));
