@@ -4,13 +4,14 @@ PRODID:-//Bethsaida//Cardiology Summit 2027//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:20270128-bethsaida-cardiology@conference.local
-DTSTAMP:20261228T153942Z
-SEQUENCE:3
+DTSTAMP:20261229T065222Z
+SEQUENCE:4
 DTSTART:20270123T010000Z
 DTEND:20270123T124500Z
 SUMMARY:Bethsaida Cardiology Summit 2027
 LOCATION:Bethsaida Hospital Gading Serpong\, Jl. Boulevard Raya Gading
   Serpong\, Tangerang\, Banten
-DESCRIPTION:BHI Auditorium 9F. Registration 08:00 WIB. Opening 09:00 WIB.
+DESCRIPTION:9th-floor auditorium at Bethsaida Hospital Gading Serpong.
+  Registration 08:00 WIB. Opening 09:00 WIB.
 END:VEVENT
 END:VCALENDAR

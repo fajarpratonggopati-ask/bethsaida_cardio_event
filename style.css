@@ -64,9 +64,8 @@ nav a[aria-current]:after{content:"";position:absolute;height:2px;bottom:2px;lef
 h1{font-size:clamp(76px,7.1vw,108px);letter-spacing:-.036em;line-height:1;font-weight:700;margin:0 0 21px -.046em}
 h1 .eyebrow{margin:0 0 24px .26em}
 h1 .year{color:var(--cyan)}
-.theme{font-size:clamp(18px,1.55vw,24px);line-height:1.36;letter-spacing:-.015em}
-.theme strong{display:block;font-size:1.19em;line-height:1.18;letter-spacing:-.025em;color:var(--cyan);margin-bottom:.26em}
-.theme span{display:block;max-width:33ch;text-wrap:balance}
+.theme{font-size:clamp(20px,1.78vw,27px);font-weight:600;color:#fff;line-height:1.34;letter-spacing:-.015em}
+.theme span{display:block;text-wrap:balance}
 .meta{margin-top:34px;gap:21px;font-size:clamp(16px,1.26vw,19px);line-height:1.25;font-weight:600}
 .meta>*{gap:10px}
 .meta svg{color:var(--cyan);width:23px;height:23px}
@@ -190,7 +189,7 @@ nav a[aria-current]:after{width:30px}
 .ticker h2{max-width:190px;text-wrap:balance}
 h1{font-size:7.7vw}
 .hero .eyebrow{font-size:14px}
-.theme{font-size:clamp(16px,2.05vw,20px)}
+.theme{font-size:clamp(17px,2.2vw,20px)}
 .meta{align-items:start;flex-direction:column;gap:10px;margin-top:24px}
 .meta>a{padding:0;border:0}
 .cta{gap:10px;margin-top:28px}
@@ -224,9 +223,7 @@ h1{font-size:7.7vw}
 .hero .eyebrow svg{width:42px;height:22px}
 h1{font-size:clamp(42px,13.4vw,78px);margin:0 0 14px;line-height:1}
 h1 .eyebrow{margin:0 0 14px}
-.theme{font-size:clamp(16px,4.15vw,20px);text-wrap:balance}
-.theme strong{font-size:clamp(16px,4.85vw,25px)}
-.theme span{margin-inline:auto}
+.theme{font-size:clamp(16px,4.7vw,22px)}
 .meta{align-items:center;margin-top:20px;gap:6px;font-size:15px}
 .meta svg{width:18px;height:19px}
 .cta{justify-content:center;margin-top:22px;gap:10px}
