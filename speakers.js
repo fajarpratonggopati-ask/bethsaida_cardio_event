@@ -19,7 +19,36 @@ function element(tag, cls, text) {
   if (text) el.textContent = text;
   return el;
 }
-function talk([start, minutes, type, number, field]) {
+
+const profile = one('#profile');
+const closeProfile = profile.querySelector('.dismiss');
+closeProfile.onclick = () => profile.close();
+profile.onclick = event => {
+  if (event.target !== profile) return;
+  const {left,right,top,bottom} = profile.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) profile.close();
+};
+profile.onclose = () => one('#profile-photo').replaceChildren();
+
+function showProfile(row, session) {
+  const [start,minutes,,number,field] = row;
+  const speaker = speakers[number];
+  const qa = schedule.find((entry,i) => i > schedule.indexOf(row) && entry[2] === 'qa');
+  one('#profile-photo').replaceChildren(portrait(speaker.photo,speaker.name,'profile-outline'));
+  one('#profile-name').textContent = speaker.name;
+  profile.querySelector('.credentials').textContent = speaker.degree;
+  one('#profile-field').textContent = local(field);
+  one('#profile-talk').hidden = !speaker.title;
+  one('#profile-talk dd').textContent = speaker.title ? local(speaker.title) : '';
+  one('#profile-session').textContent = session;
+  one('#profile-time').textContent = timeRange(start,minutes)+' WIB';
+  one('#profile-qa').textContent = timeRange(qa[0],qa[1])+' WIB';
+  closeProfile.setAttribute('aria-label',local(['Close','Tutup']));
+  profile.showModal();
+  profile.scrollTop = 0;
+}
+function talk(row) {
+  const [start,minutes,,number] = row;
   const speaker = speakers[number];
   const card = element('article','speaker');
   const slot = element('div','slot');
@@ -27,10 +56,13 @@ function talk([start, minutes, type, number, field]) {
     element('span','',timeRange(start,minutes)+' WIB'));
   const details = element('div','speaker-details');
   details.append(element('h3','',speaker.name),element('p','credentials',speaker.degree));
-  const subject = element('div','subject');
-  subject.append(element('span','',local(speaker.title ? ['Talk title','Judul materi'] : ['Specialty','Bidang'])),
-    element('p','',local(speaker.title || field)));
-  details.append(subject);
+  const button = element('button','btn profile-button',local(['View Profile','Lihat Profil']));
+  button.type = 'button';
+  button.setAttribute('aria-label',button.textContent+' · '+speaker.name);
+  button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-controls','profile');
+  button.onclick = () => showProfile(row,slot.firstElementChild.textContent);
+  details.append(button);
   card.append(portrait(speaker.photo,speaker.name),slot,details);
   return card;
 }

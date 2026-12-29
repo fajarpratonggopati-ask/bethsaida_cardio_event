@@ -22,7 +22,7 @@ const portraits = {
   ryan: [878, '-66 -33 614 429']
 };
 
-function portrait(key, name) {
+function portrait(key, name, maskId = 'outline-'+key) {
   const [height, viewBox, path] = portraits[key];
   const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('class','portrait');
@@ -37,10 +37,10 @@ function portrait(key, name) {
   };
   const photo = part('image',{href:'assets/doctors/'+key+'.webp',width:480,height});
   if (path) {
-    const mask = part('clipPath',{id:'outline-'+key});
+    const mask = part('clipPath',{id:maskId});
     mask.append(part('path',{d:path}));
     svg.append(mask);
-    photo.setAttribute('clip-path','url(#outline-'+key+')');
+    photo.setAttribute('clip-path','url(#'+maskId+')');
   }
   svg.append(photo);
   return svg;

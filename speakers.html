@@ -22,6 +22,7 @@
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></symbol>
   <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 12h18"/></symbol>
   <symbol id="pulse" viewBox="0 0 62 26"><path d="M1 14h14l4-6 5 11 7-17 6 22 5-13 3 3h16"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
 </svg>
 <a class="skip" href="#main" data-id="Ke konten utama">Skip to content</a>
 <header>
@@ -66,6 +67,22 @@
     <a class="btn primary" href="schedule.html"><span data-id="Lihat Jadwal Lengkap">View Full Schedule</span><svg><use href="#arrow"/></svg></a>
   </section>
 </main>
+<dialog id="profile" aria-labelledby="profile-name">
+  <button type="button" class="dismiss" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <div id="profile-photo"></div>
+  <div class="profile-content">
+    <p class="role" data-id="Profil narasumber">Speaker profile</p>
+    <h2 id="profile-name"></h2>
+    <p class="credentials"></p>
+    <dl>
+      <div><dt data-id="Spesialisasi">Specialty</dt><dd id="profile-field"></dd></div>
+      <div id="profile-talk" hidden><dt data-id="Judul materi">Talk title</dt><dd></dd></div>
+      <div><dt id="profile-session"></dt><dd id="profile-time"></dd></div>
+      <div><dt data-id="Tanya jawab">Q&amp;A</dt><dd id="profile-qa"></dd></div>
+    </dl>
+    <a class="textlink" href="schedule.html"><span data-id="Lihat Jadwal Lengkap">View Full Schedule</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</dialog>
 <footer><div class="wrap"><a href="index.html#home" class="brand"><img loading="lazy" src="assets/bethsaida.webp" alt="Bethsaida Hospital"></a><span>© Bethsaida Cardiology Summit 2027</span><a href="#main" class="textlink"><span data-id="Ke atas">Back to top</span><svg><use href="#down"/></svg></a></div></footer>
 </body>
 </html>

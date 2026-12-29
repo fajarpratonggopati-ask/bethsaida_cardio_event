@@ -58,7 +58,6 @@ one('#welcome-open').onclick = () => {
   one('#welcome-message').showModal();
   one('.message-body').scrollTop = 0;
 };
-one('#poster-open').onclick = () => one('#poster').showModal();
 all('dialog').forEach(modal=>{
   modal.querySelectorAll('.dismiss').forEach(btn=>btn.onclick=()=>modal.close());
   modal.onclick = event => {
